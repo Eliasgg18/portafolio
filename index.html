@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samuel Elias Garcia Cifuentes | Portafolio</title>
+  <meta name="description" content="Soy Samuel Elias Garcia Cifuentes, aprendiz en Análisis y Desarrollo de Software. Conoce mis proyectos y contáctame.">
+  <meta property="og:title" content="Samuel Elias Garcia Cifuentes | Portafolio">
+  <meta property="og:description" content="Aprendiz en Análisis y Desarrollo de Software. Conoce mis proyectos y contáctame.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eliasgg18.github.io/portafolio/">
+  <meta property="og:image" content="https://eliasgg18.github.io/portafolio/fondo-servidores.jpg">
+  <meta name="theme-color" content="#03060d">
+  <!-- Favicon incluido dentro del propio archivo (no necesitas subir nada extra) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23060d1c'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%2360a5fa' font-family='monospace' font-weight='bold'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --negro-base: #03060d;
+      --azul-abismo: #060d1c;
+      --azul-oscuro: #0b1a33;
+      --azul-neon: #2563eb;
+      --azul-brillante: #3b82f6;
+      --azul-claro: #60a5fa;
+      --cian-acento: #22d3ee;
+      --texto-principal: #eef4ff;
+      --texto-secundario: #aebfdc;
+      --cristal: rgba(5, 11, 24, 0.76);
+      --cristal-hover: rgba(10, 24, 48, 0.92);
+      --borde-neon: rgba(59, 130, 246, 0.34);
+      --resplandor: 0 0 24px rgba(37, 99, 235, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      color: var(--texto-principal);
+      background-color: var(--negro-base);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Capa 1 (al fondo): la imagen del pasillo de servidores */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("fondo-servidores.jpg") center / cover no-repeat;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    /* Capa 2: degradado negro/azul oscuro encima de la imagen, para que el texto se lea bien */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(3, 6, 13, 0.72) 0%, rgba(3, 6, 13, 0.25) 55%, transparent 80%),
+        linear-gradient(180deg, rgba(3, 6, 13, 0.62) 0%, rgba(4, 9, 20, 0.72) 50%, rgba(3, 6, 13, 0.9) 100%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    a { color: var(--azul-brillante); transition: all 0.25s ease; }
+    a:focus-visible {
+      outline: 2px solid var(--cian-acento);
+      outline-offset: 3px;
+    }
+
+    /* ---------- Menú ---------- */
+    .menu {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(3, 7, 16, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--borde-neon);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+    }
+    .menu-interno {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .menu .marca {
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      text-decoration: none;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .menu .marca span {
+      color: var(--azul-claro);
+      font-family: Consolas, monospace;
+    }
+    .menu ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+    .menu ul a {
+      color: var(--texto-secundario);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .menu ul a:hover {
+      color: #fff;
+      background: rgba(59, 130, 246, 0.2);
+      text-shadow: 0 0 10px rgba(96, 165, 250, 0.9);
+    }
+
+    /* ---------- Portada ---------- */
+    .portada {
+      position: relative;
+      padding: 80px 20px 65px;
+      border-bottom: 1px solid rgba(59, 130, 246, 0.22);
+      background: linear-gradient(135deg, rgba(6, 13, 28, 0.55) 0%, rgba(11, 26, 51, 0.3) 100%);
+    }
+    .portada-interno {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .foto-contenedor {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--azul-neon), var(--cian-acento), #0c2a5e);
+      box-shadow: 0 0 38px rgba(37, 99, 235, 0.55);
+    }
+    .foto {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--negro-base);
+      background: var(--azul-abismo);
+      display: block;
+    }
+    .portada-texto { flex: 1; min-width: 290px; }
+    .saludo {
+      color: var(--azul-claro);
+      font-family: Consolas, monospace;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .portada h1 {
+      font-size: 2.55rem;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: #ffffff; /* respaldo si el navegador no soporta el degradado en texto */
+      background: linear-gradient(90deg, #ffffff 0%, #bfdbfe 55%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .cargo {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.18);
+      border: 1px solid var(--azul-brillante);
+      color: #dbeafe;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      box-shadow: 0 0 15px rgba(37, 99, 235, 0.3);
+    }
+    .portada p.resumen {
+      max-width: 580px;
+      color: var(--texto-secundario);
+      font-size: 1.02rem;
+      margin-bottom: 26px;
+    }
+    .botones { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      border: 1px solid transparent;
+    }
+    .btn-primario {
+      background: linear-gradient(135deg, var(--azul-neon), #0891b2);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.55);
+    }
+    .btn-primario:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.55);
+    }
+    .btn-borde {
+      background: rgba(6, 13, 28, 0.65);
+      border-color: var(--azul-brillante);
+      color: #dbeafe;
+    }
+    .btn-borde:hover {
+      background: rgba(59, 130, 246, 0.22);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ---------- Secciones ---------- */
+    section { max-width: 1050px; margin: 0 auto; padding: 60px 20px 10px; }
+    h2 {
+      color: #ffffff;
+      font-size: 1.8rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    h2::before {
+      content: "// ";
+      color: var(--azul-claro);
+      font-family: Consolas, monospace;
+    }
+    h2::after {
+      content: "";
+      display: block;
+      width: 75px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--azul-neon), var(--cian-acento));
+      margin-top: 8px;
+      border-radius: 3px;
+      box-shadow: 0 0 12px var(--azul-brillante);
+    }
+    .intro { color: var(--texto-secundario); margin: 14px 0 26px; }
+
+    /* ---------- Sobre mí ---------- */
+    .dos-columnas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+      margin-top: 22px;
+    }
+    .caja {
+      background: var(--cristal);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--borde-neon);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .caja:hover {
+      border-color: var(--azul-brillante);
+      box-shadow: var(--resplandor);
+    }
+    .caja h3 {
+      color: #dbeafe;
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+    .caja p { color: var(--texto-secundario); }
+    .caja p + p { margin-top: 12px; }
+
+    .etiquetas { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+    .etiquetas li {
+      background: rgba(37, 99, 235, 0.16);
+      color: #eff6ff;
+      border: 1px solid rgba(59, 130, 246, 0.48);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: Consolas, monospace;
+      transition: all 0.2s ease;
+    }
+    .etiquetas li:hover {
+      background: rgba(59, 130, 246, 0.34);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+      transform: translateY(-1px);
+    }
+    .nota { font-size: 0.88rem; color: #8aa0c4; margin-top: 14px; }
+
+    /* ---------- Formación ---------- */
+    .linea {
+      border-left: 3px solid var(--azul-brillante);
+      padding-left: 18px;
+      position: relative;
+    }
+    .linea::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 4px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--cian-acento);
+      box-shadow: 0 0 12px var(--cian-acento);
+    }
+    .linea h4 { color: #ffffff; font-size: 1.12rem; margin-bottom: 4px; }
+    .linea span { color: var(--texto-secundario); font-size: 0.92rem; }
+
+    /* ---------- Proyectos ---------- */
+    .proyectos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .proyecto {
+      background: var(--cristal);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--borde-neon);
+      border-top: 3px solid var(--azul-brillante);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .proyecto:hover {
+      transform: translateY(-5px);
+      background: var(--cristal-hover);
+      border-color: var(--cian-acento);
+      box-shadow: 0 10px 32px rgba(37, 99, 235, 0.36);
+    }
+    .proyecto-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .proyecto-tag {
+      font-family: Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--cian-acento);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .proyecto h3 { color: #ffffff; font-size: 1.15rem; margin-bottom: 8px; }
+    .proyecto p { font-size: 0.94rem; color: var(--texto-secundario); flex: 1; margin-bottom: 16px; }
+    .proyecto .tec {
+      font-family: Consolas, monospace;
+      font-size: 0.82rem;
+      color: #7dd3fc;
+      margin-bottom: 16px;
+    }
+    .acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+    .acciones a {
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .acciones .demo {
+      background: linear-gradient(135deg, var(--azul-neon), var(--azul-brillante));
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(37, 99, 235, 0.45);
+    }
+    .acciones .demo:hover {
+      background: linear-gradient(135deg, var(--azul-brillante), #0891b2);
+    }
+    .acciones .codigo {
+      border: 1px solid var(--azul-brillante);
+      color: #dbeafe;
+      background: rgba(37, 99, 235, 0.1);
+    }
+    .acciones .codigo:hover {
+      background: rgba(59, 130, 246, 0.28);
+      color: #fff;
+    }
+
+    /* ---------- Contacto ---------- */
+    .contactos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .contacto-item {
+      display: block;
+      background: var(--cristal);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--borde-neon);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: var(--texto-principal);
+      transition: all 0.25s ease;
+    }
+    a.contacto-item:hover {
+      border-color: var(--cian-acento);
+      background: var(--cristal-hover);
+      transform: translateY(-3px);
+      box-shadow: var(--resplandor);
+    }
+    .contacto-item small {
+      display: block;
+      color: var(--azul-claro);
+      font-family: Consolas, monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 3px;
+    }
+    .contacto-item strong { color: #ffffff; word-break: break-word; font-size: 0.98rem; }
+    .cv-pendiente { opacity: 0.65; border-style: dashed; }
+
+    footer {
+      margin-top: 70px;
+      background: rgba(3, 6, 13, 0.92);
+      border-top: 1px solid var(--borde-neon);
+      color: var(--texto-secundario);
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 0.9rem;
+    }
+    footer span { color: var(--azul-claro); }
+
+    @media (max-width: 600px) {
+      .portada h1 { font-size: 1.95rem; }
+      .foto-contenedor { width: 185px; height: 185px; }
+      .portada-interno { text-align: center; }
+      .botones { justify-content: center; }
+    }
+
+    /* Respeta a quienes prefieren menos movimiento */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MENÚ -->
+  <header class="menu">
+    <div class="menu-interno">
+      <a class="marca" href="#inicio"><span>&lt;/&gt;</span> Samuel Garcia</a>
+      <nav>
+        <ul>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#formacion">Formación</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PORTADA -->
+  <div class="portada" id="inicio">
+    <div class="portada-interno">
+      <div class="foto-contenedor">
+        <img class="foto" src="foto-perfil.jpg" alt="Foto de perfil de Samuel Elias Garcia Cifuentes" width="220" height="220">
+      </div>
+      <div class="portada-texto">
+        <p class="saludo">&gt; Hola, soy_</p>
+        <h1>Samuel Elias Garcia Cifuentes</h1>
+        <span class="cargo">Aprendiz en Análisis y Desarrollo de Software</span>
+        <p class="resumen">
+          Estoy dando mis primeros pasos en el mundo del desarrollo de software.
+          Aquí encontrarás los proyectos que he construido durante mi formación
+          y las formas de contactarme.
+        </p>
+        <div class="botones">
+          <a class="btn btn-primario" href="#proyectos">Ver mis proyectos</a>
+          <a class="btn btn-borde" href="#contacto">Contáctame</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi">
+    <h2>Sobre mí</h2>
+    <div class="dos-columnas">
+      <div class="caja">
+        <h3>Quién soy</h3>
+        <p>
+          Soy aprendiz de Análisis y Desarrollo de Software en el SENA. Me interesa
+          aprender a construir páginas y herramientas que funcionen y se vean bien,
+          y practico a diario con ejercicios y proyectos propios.
+        </p>
+        <p>
+          Estoy en una etapa de aprendizaje: busco una oportunidad para aplicar lo que
+          sé, aprender de personas con más experiencia y seguir creciendo como
+          desarrollador.
+        </p>
+      </div>
+      <div class="caja">
+        <h3>Lo que manejo</h3>
+        <ul class="etiquetas">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Python</li>
+          <li>Git y GitHub</li>
+          <li>Ofimática</li>
+        </ul>
+        <p class="nota">Conocimientos a nivel básico, en constante práctica.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMACIÓN -->
+  <section id="formacion">
+    <h2>Formación</h2>
+    <div class="caja" style="margin-top:22px;">
+      <div class="linea">
+        <h4>Análisis y Desarrollo de Software</h4>
+        <span>SENA (Servicio Nacional de Aprendizaje) · Actualmente cursando</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos">
+    <h2>Mis proyectos</h2>
+    <p class="intro">Cada proyecto tiene su repositorio en GitHub y una versión publicada que puedes abrir directamente.</p>
+
+    <div class="proyectos">
+
+      <article class="proyecto">
+        <div class="proyecto-header"><span class="proyecto-tag">01 // WEB APP</span></div>
+        <h3>Calculadora sencilla</h3>
+        <p>Calculadora con operaciones aritméticas básicas, con código limpio y un README descriptivo.</p>
+        <div class="tec">HTML · CSS · JavaScript</div>
+        <div class="acciones">
+          <a class="demo" href="https://eliasgg18.github.io/calculadora-sencilla/" target="_blank" rel="noopener">Ver demo</a>
+          <a class="codigo" href="https://github.com/Eliasgg18/calculadora-sencilla" target="_blank" rel="noopener">Código</a>
+        </div>
+      </article>
+
+      <article class="proyecto">
+        <div class="proyecto-header"><span class="proyecto-tag">02 // MATH TOOL</span></div>
+        <h3>Calculadora avanzada de ejercicios de matemáticas</h3>
+        <p>Resolución de fórmulas y ejercicios matemáticos trabajados durante mi formación.</p>
+        <div class="tec">HTML · CSS · JavaScript</div>
+        <div class="acciones">
+          <a class="demo" href="https://eliasgg18.github.io/calculadora-avanzada-de-ejercicios-de-matematicas/" target="_blank" rel="noopener">Ver demo</a>
+          <a class="codigo" href="https://github.com/Eliasgg18/calculadora-avanzada-de-ejercicios-de-matematicas" target="_blank" rel="noopener">Código</a>
+        </div>
+      </article>
+
+      <article class="proyecto">
+        <div class="proyecto-header"><span class="proyecto-tag">03 // FRONTEND</span></div>
+        <h3>Mi primera web</h3>
+        <p>Mi primera página web, con una estructura base funcional y organizada.</p>
+        <div class="tec">HTML · CSS · JavaScript</div>
+        <div class="acciones">
+          <a class="demo" href="https://eliasgg18.github.io/mi-primera-web/" target="_blank" rel="noopener">Ver demo</a>
+          <a class="codigo" href="https://github.com/Eliasgg18/mi-primera-web" target="_blank" rel="noopener">Código</a>
+        </div>
+      </article>
+
+      <article class="proyecto">
+        <div class="proyecto-header"><span class="proyecto-tag">04 // SENA LAB</span></div>
+        <h3>Trabajo de HTML básico (SENA)</h3>
+        <p>Trabajo de la formación del SENA donde practico las etiquetas y la estructura básica de HTML.</p>
+        <div class="tec">HTML</div>
+        <div class="acciones">
+          <a class="demo" href="https://eliasgg18.github.io/Trabajo-de-html-basico-sena/" target="_blank" rel="noopener">Ver demo</a>
+          <a class="codigo" href="https://github.com/Eliasgg18/Trabajo-de-html-basico-sena" target="_blank" rel="noopener">Código</a>
+        </div>
+      </article>
+
+      <article class="proyecto">
+        <div class="proyecto-header"><span class="proyecto-tag">05 // LOGIC</span></div>
+        <h3>Valores de una variable y datos</h3>
+        <p>Ejercicio sobre cómo se almacenan y se muestran los valores de las variables y los tipos de datos.</p>
+        <div class="tec">Programación básica</div>
+        <div class="acciones">
+          <a class="demo" href="https://eliasgg18.github.io/valores-de-una-variable-y-datos/" target="_blank" rel="noopener">Ver demo</a>
+          <a class="codigo" href="https://github.com/Eliasgg18/valores-de-una-variable-y-datos" target="_blank" rel="noopener">Código</a>
+        </div>
+      </article>
+
+      <article class="proyecto">
+        <div class="proyecto-header"><span class="proyecto-tag">06 // FINTECH</span></div>
+        <h3>JEY Finanzas</h3>
+        <p>Proyecto relacionado con el manejo de finanzas, desarrollado como práctica de mi formación.</p>
+        <div class="tec">Proyecto web</div>
+        <div class="acciones">
+          <a class="demo" href="https://eliasgg18.github.io/JEY-finanzas/" target="_blank" rel="noopener">Ver demo</a>
+          <a class="codigo" href="https://github.com/Eliasgg18/JEY-finanzas" target="_blank" rel="noopener">Código</a>
+        </div>
+      </article>
+
+      <article class="proyecto">
+        <div class="proyecto-header"><span class="proyecto-tag">07 // GIT GUIDE</span></div>
+        <h3>Commits: guía para un proyecto web</h3>
+        <p>Guía de práctica para trabajar con commits y control de versiones en un proyecto web.</p>
+        <div class="tec">Git · GitHub</div>
+        <div class="acciones">
+          <a class="demo" href="https://eliasgg18.github.io/commits-guia-proyecto-web/" target="_blank" rel="noopener">Ver demo</a>
+          <a class="codigo" href="https://github.com/Eliasgg18/commits-guia-proyecto-web" target="_blank" rel="noopener">Código</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p class="intro">Estaré encantado de hablar contigo. Escríbeme por el medio que prefieras.</p>
+
+    <div class="contactos">
+      <a class="contacto-item" href="https://www.linkedin.com/in/samuel-elias-garcia-cifuentes-52916b416/" target="_blank" rel="noopener">
+        <small>LinkedIn</small>
+        <strong>samuel-elias-garcia-cifuentes</strong>
+      </a>
+      <a class="contacto-item" href="https://github.com/Eliasgg18" target="_blank" rel="noopener">
+        <small>GitHub</small>
+        <strong>github.com/Eliasgg18</strong>
+      </a>
+      <a class="contacto-item" href="mailto:eliasgc40@gmail.com">
+        <small>Correo</small>
+        <strong>eliasgc40@gmail.com</strong>
+      </a>
+      <a class="contacto-item" href="tel:+573005872082">
+        <small>Teléfono</small>
+        <strong>+57 300 587 2082</strong>
+      </a>
+      <a class="contacto-item" href="https://wa.me/573005872082" target="_blank" rel="noopener">
+        <small>WhatsApp</small>
+        <strong>Escríbeme por WhatsApp</strong>
+      </a>
+
+      <!-- HOJA DE VIDA
+           Cuando tengas tu CV en PDF:
+           1) Súbelo al repositorio con el nombre: hoja-de-vida.pdf
+           2) Borra el bloque <div class="contacto-item cv-pendiente"> de abajo
+           3) Quita los signos de comentario de este bloque:
+
+      <a class="contacto-item" href="hoja-de-vida.pdf" download>
+        <small>Hoja de vida</small>
+        <strong>Descargar CV (PDF)</strong>
+      </a>
+      -->
+      <div class="contacto-item cv-pendiente">
+        <small>Hoja de vida</small>
+        <strong>Próximamente disponible</strong>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 <span>Samuel Elias Garcia Cifuentes</span> · Aprendiz en Análisis y Desarrollo de Software</p>
+  </footer>
+
+</body>
+</html>
