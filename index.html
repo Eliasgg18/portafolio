@@ -449,9 +449,49 @@
       html { scroll-behavior: auto; }
       * { transition: none !important; }
     }
+
+    /* ===== MOVIMIENTO ===== */
+    #red { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+    #progreso { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0);
+      background: linear-gradient(90deg, var(--azul-neon), var(--cian-acento)); box-shadow: 0 0 12px var(--cian-acento); z-index: 200; pointer-events: none; }
+
+    /* Foto: flota y un haz de luz gira alrededor */
+    .foto-contenedor { isolation: isolate; animation: flotar 5s ease-in-out infinite; }
+    .foto-contenedor::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; z-index: -1;
+      background: conic-gradient(from 0deg, transparent 0 55%, var(--azul-neon), var(--cian-acento), transparent);
+      animation: giro 3.6s linear infinite; filter: blur(5px); }
+    @keyframes giro { to { transform: rotate(360deg); } }
+    @keyframes flotar { 50% { transform: translateY(-10px); } }
+
+    /* Escritura del cargo con cursor parpadeante */
+    .cargo.escribiendo::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 4px;
+      vertical-align: -2px; background: var(--cian-acento); animation: parpadeo 0.7s steps(1) infinite; }
+    @keyframes parpadeo { 50% { opacity: 0; } }
+
+    /* Aparición al hacer scroll (solo si hay JavaScript) */
+    .js .rev { opacity: 0; transform: translateY(26px) scale(0.97); filter: blur(6px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.8,.2,1), filter 0.7s ease; transition-delay: var(--d, 0ms); }
+    .js .rev.visto { opacity: 1; transform: none; filter: none; }
+
+    /* Tarjetas: inclinación 3D y luz que sigue al cursor */
+    .proyectos { perspective: 1100px; }
+    .proyecto { position: relative; transform-style: preserve-3d; will-change: transform; }
+    .proyecto::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.16), transparent 65%);
+      opacity: 0; transition: opacity 0.3s ease; }
+    .proyecto:hover::after { opacity: 1; }
+    .js .proyecto.visto { transition: transform 0.18s ease-out, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.7s ease, filter 0.7s ease; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .foto-contenedor, .foto-contenedor::before { animation: none; }
+      .js .rev { opacity: 1; transform: none; filter: none; }
+      #progreso { display: none; }
+    }
   </style>
 </head>
 <body>
+  <canvas id="red" aria-hidden="true"></canvas>
+  <div id="progreso" aria-hidden="true"></div>
 
   <!-- MENÚ -->
   <header class="menu">
@@ -670,5 +710,103 @@
     <p>&copy; 2026 <span>Samuel Elias Garcia Cifuentes</span> · Aprendiz en Análisis y Desarrollo de Software</p>
   </footer>
 
+  <script>
+  (function () {
+    var calma = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var raiz = document.documentElement;
+    if (calma) return;
+    raiz.classList.add('js');
+
+    /* 1) Red de datos: nodos que se conectan, envían paquetes y reaccionan al mouse */
+    var cv = document.getElementById('red'), cx = cv.getContext('2d');
+    var W, H, nodos = [], paquetes = [], m = { x: -999, y: -999 }, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function medir() {
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.min(95, Math.round(W * H / 15000)); nodos = [];
+      for (var i = 0; i < n; i++) nodos.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 });
+    }
+    addEventListener('resize', medir); medir();
+    addEventListener('mousemove', function (e) { m.x = e.clientX; m.y = e.clientY; });
+    addEventListener('mouseleave', function () { m.x = m.y = -999; });
+    var ultimo = 0;
+    function dibujar(t) {
+      cx.clearRect(0, 0, W, H);
+      for (var i = 0; i < nodos.length; i++) {
+        var a = nodos[i];
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > W) a.vx *= -1;
+        if (a.y < 0 || a.y > H) a.vy *= -1;
+        var dm = Math.hypot(a.x - m.x, a.y - m.y);
+        if (dm < 160) { a.x += (m.x - a.x) * 0.012; a.y += (m.y - a.y) * 0.012; }
+        for (var j = i + 1; j < nodos.length; j++) {
+          var b = nodos[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 130) { cx.strokeStyle = 'rgba(96,165,250,' + (0.28 * (1 - d / 130)) + ')'; cx.lineWidth = 1;
+            cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+        }
+        if (dm < 190) { cx.strokeStyle = 'rgba(34,211,238,' + (0.5 * (1 - dm / 190)) + ')';
+          cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(m.x, m.y); cx.stroke(); }
+        cx.fillStyle = dm < 190 ? '#22d3ee' : 'rgba(147,197,253,.75)';
+        cx.beginPath(); cx.arc(a.x, a.y, dm < 190 ? 2.2 : 1.5, 0, 6.283); cx.fill();
+      }
+      if (t - ultimo > 350 && paquetes.length < 7) {
+        ultimo = t; var p = nodos[(Math.random() * nodos.length) | 0], q = nodos[(Math.random() * nodos.length) | 0];
+        if (p && q && Math.hypot(p.x - q.x, p.y - q.y) < 260) paquetes.push({ p: p, q: q, k: 0 });
+      }
+      paquetes = paquetes.filter(function (k) { return k.k < 1; });
+      paquetes.forEach(function (k) {
+        k.k += 0.022; var x = k.p.x + (k.q.x - k.p.x) * k.k, y = k.p.y + (k.q.y - k.p.y) * k.k;
+        cx.shadowColor = '#22d3ee'; cx.shadowBlur = 12; cx.fillStyle = '#e0f7ff';
+        cx.beginPath(); cx.arc(x, y, 2.4, 0, 6.283); cx.fill(); cx.shadowBlur = 0;
+      });
+      requestAnimationFrame(dibujar);
+    }
+    requestAnimationFrame(dibujar);
+
+    /* 2) Barra de progreso del scroll */
+    var barra = document.getElementById('progreso');
+    function progreso() { var s = raiz.scrollHeight - innerHeight; barra.style.transform = 'scaleX(' + (s > 0 ? scrollY / s : 0) + ')'; }
+    addEventListener('scroll', progreso, { passive: true }); progreso();
+
+    /* 3) Nombre que se "descifra" y luego el cargo se escribe */
+    var h1 = document.querySelector('.portada h1'), cargo = document.querySelector('.cargo');
+    if (h1 && cargo) {
+      var original = h1.textContent.trim(), textoCargo = cargo.textContent.trim(), simb = '01<>/{}#$%&';
+      h1.setAttribute('aria-label', original); cargo.setAttribute('aria-label', textoCargo); cargo.textContent = '';
+      var ini = performance.now(), dur = 1300;
+      (function descifrar(ahora) {
+        var f = Math.min((ahora - ini) / dur, 1), fijo = Math.floor(f * original.length), s = '';
+        for (var i = 0; i < original.length; i++)
+          s += (i < fijo || original[i] === ' ') ? original[i] : simb[(Math.random() * simb.length) | 0];
+        h1.textContent = s;
+        if (f < 1) requestAnimationFrame(descifrar); else escribir();
+      })(ini);
+      function escribir() {
+        cargo.classList.add('escribiendo'); var i = 0;
+        var id = setInterval(function () { cargo.textContent = textoCargo.slice(0, ++i); if (i >= textoCargo.length) clearInterval(id); }, 38);
+      }
+    }
+
+    /* 4) Aparición escalonada al hacer scroll */
+    var cosas = document.querySelectorAll('section h2, .intro, .caja, .proyecto');
+    var vigia = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); vigia.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    cosas.forEach(function (el, i) {
+      el.classList.add('rev'); el.style.setProperty('--d', ((i % 3) * 90) + 'ms'); vigia.observe(el);
+    });
+
+    /* 5) Tarjetas: inclinación 3D y luz siguiendo el cursor */
+    document.querySelectorAll('.proyecto').forEach(function (c) {
+      c.addEventListener('mousemove', function (e) {
+        var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
+        var ry = (x / r.width - .5) * 12, rx = (.5 - y / r.height) * 10;
+        c.style.transform = 'translateY(-6px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+      });
+      c.addEventListener('mouseleave', function () { c.style.transform = ''; });
+    });
+  })();
+  </script>
 </body>
 </html>
