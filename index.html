@@ -482,6 +482,50 @@
     .proyecto:hover::after { opacity: 1; }
     .js .proyecto.visto { transition: transform 0.18s ease-out, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.7s ease, filter 0.7s ease; }
 
+    /* ===== PORTADA NUEVA: carnet de acceso + terminal ===== */
+    .portada-interno { align-items: flex-start; gap: 40px; max-width: 1100px; }
+    .carnet { width: 250px; flex: none; margin: 0; }
+    .carnet-foto { position: relative; width: 250px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px;
+      background: var(--azul-abismo); box-shadow: 0 0 34px rgba(37, 99, 235, 0.45); }
+    .carnet .foto { width: 100%; height: 100%; border: 0; border-radius: 0; object-fit: cover; object-position: top;
+      filter: saturate(0.9) contrast(1.05); }
+    .carnet-foto::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(37,99,235,.16), transparent 40%, rgba(3,6,13,.45)); }
+    .marcos { --c: var(--cian-acento); position: absolute; inset: 8px; z-index: 2; pointer-events: none; background:
+      linear-gradient(var(--c), var(--c)) top left / 22px 2px no-repeat, linear-gradient(var(--c), var(--c)) top left / 2px 22px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 22px 2px no-repeat, linear-gradient(var(--c), var(--c)) top right / 2px 22px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 22px 2px no-repeat, linear-gradient(var(--c), var(--c)) bottom left / 2px 22px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / 22px 2px no-repeat, linear-gradient(var(--c), var(--c)) bottom right / 2px 22px no-repeat; }
+    .escaner { position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 3; pointer-events: none;
+      background: var(--cian-acento); box-shadow: 0 0 14px 3px rgba(34, 211, 238, 0.7); animation: escanear 3.4s ease-in-out infinite alternate; }
+    @keyframes escanear { to { top: calc(100% - 2px); } }
+    .carnet figcaption { margin-top: 10px; font: 0.82rem Consolas, monospace; color: var(--azul-claro); text-align: center; }
+
+    .terminal { flex: 1; min-width: 300px; max-width: 660px; text-align: left; background: rgba(3, 8, 18, 0.84);
+      border: 1px solid var(--borde-neon); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.55), var(--resplandor);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .term-barra { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: rgba(11, 26, 51, 0.9); border-bottom: 1px solid var(--borde-neon); }
+    .term-barra i { width: 11px; height: 11px; border-radius: 50%; background: #1e3a6e; }
+    .term-barra i:first-child { background: #3b82f6; } .term-barra i:nth-child(2) { background: #22d3ee; }
+    .term-barra span { margin-left: 8px; font: 0.8rem Consolas, monospace; color: var(--texto-secundario); }
+    .term-cuerpo { padding: 20px 22px 24px; }
+    .paso { margin-bottom: 14px; }
+    .cmd { font: 0.95rem Consolas, monospace; color: var(--azul-claro); margin-bottom: 4px; min-height: 1.4em; }
+    .cmd::before { content: "samuel@portafolio:~$ "; color: var(--cian-acento); }
+    .cmd.activo::after { content: ""; display: inline-block; width: 8px; height: 1em; margin-left: 2px; vertical-align: -2px;
+      background: var(--cian-acento); animation: parpadeo 0.7s steps(1) infinite; }
+    .terminal h1 { font-size: 2.1rem; line-height: 1.2; margin: 0; }
+    .terminal .cargo { display: block; background: none; border: 0; box-shadow: none; padding: 0; border-radius: 0;
+      margin: 0; font-size: 1.05rem; color: #dbeafe; }
+    .terminal p.resumen { margin: 0; max-width: none; }
+    .stack { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stack span { font: 0.85rem Consolas, monospace; color: #bfdbfe; padding: 3px 10px; border: 1px solid var(--borde-neon); border-radius: 4px; background: rgba(37,99,235,.14); }
+    .term-cuerpo .botones { margin-top: 20px; }
+    .js .terminal .salida, .js .terminal .botones { opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease; }
+    .js .terminal .salida.on, .js .terminal .botones.on { opacity: 1; transform: none; }
+    @media (max-width: 760px) { .portada-interno { justify-content: center; align-items: center; } .terminal { max-width: 100%; } .terminal h1 { font-size: 1.7rem; } }
+    @media (prefers-reduced-motion: reduce) { .escaner { animation: none; top: 40%; } }
+
     @media (prefers-reduced-motion: reduce) {
       .foto-contenedor, .foto-contenedor::before { animation: none; }
       .js .rev { opacity: 1; transform: none; filter: none; }
@@ -511,21 +555,42 @@
   <!-- PORTADA -->
   <div class="portada" id="inicio">
     <div class="portada-interno">
-      <div class="foto-contenedor">
-        <img class="foto" src="foto-perfil.jpg" alt="Foto de perfil de Samuel Elias Garcia Cifuentes" width="220" height="220">
-      </div>
-      <div class="portada-texto">
-        <p class="saludo">&gt; Hola, soy_</p>
-        <h1>Samuel Elias Garcia Cifuentes</h1>
-        <span class="cargo">Aprendiz en Análisis y Desarrollo de Software</span>
-        <p class="resumen">
-          Estoy dando mis primeros pasos en el mundo del desarrollo de software.
-          Aquí encontrarás los proyectos que he construido durante mi formación
-          y las formas de contactarme.
-        </p>
-        <div class="botones">
-          <a class="btn btn-primario" href="#proyectos">Ver mis proyectos</a>
-          <a class="btn btn-borde" href="#contacto">Contáctame</a>
+      <figure class="carnet">
+        <div class="carnet-foto">
+          <img class="foto" src="foto-perfil.jpg" alt="Foto de perfil de Samuel Elias Garcia Cifuentes" width="250" height="310">
+          <span class="marcos" aria-hidden="true"></span>
+          <span class="escaner" aria-hidden="true"></span>
+        </div>
+        <figcaption>id: samuel-garcia · adso-sena</figcaption>
+      </figure>
+
+      <div class="terminal">
+        <div class="term-barra" aria-hidden="true"><i></i><i></i><i></i><span>samuel@portafolio: ~</span></div>
+        <div class="term-cuerpo">
+          <div class="paso">
+            <p class="cmd">whoami</p>
+            <h1 class="salida">Samuel Elias Garcia Cifuentes</h1>
+          </div>
+          <div class="paso">
+            <p class="cmd">cat rol.txt</p>
+            <p class="cargo salida">Aprendiz en Análisis y Desarrollo de Software</p>
+          </div>
+          <div class="paso">
+            <p class="cmd">cat sobre-mi.txt</p>
+            <p class="resumen salida">
+              Estoy dando mis primeros pasos en el mundo del desarrollo de software.
+              Aquí encontrarás los proyectos que he construido durante mi formación
+              y las formas de contactarme.
+            </p>
+          </div>
+          <div class="paso">
+            <p class="cmd">ls stack/</p>
+            <div class="stack salida"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Git</span><span>GitHub</span></div>
+          </div>
+          <div class="botones">
+            <a class="btn btn-primario" href="#proyectos">Ver mis proyectos</a>
+            <a class="btn btn-borde" href="#contacto">Contáctame</a>
+          </div>
         </div>
       </div>
     </div>
@@ -768,24 +833,32 @@
     function progreso() { var s = raiz.scrollHeight - innerHeight; barra.style.transform = 'scaleX(' + (s > 0 ? scrollY / s : 0) + ')'; }
     addEventListener('scroll', progreso, { passive: true }); progreso();
 
-    /* 3) Nombre que se "descifra" y luego el cargo se escribe */
-    var h1 = document.querySelector('.portada h1'), cargo = document.querySelector('.cargo');
-    if (h1 && cargo) {
-      var original = h1.textContent.trim(), textoCargo = cargo.textContent.trim(), simb = '01<>/{}#$%&';
-      h1.setAttribute('aria-label', original); cargo.setAttribute('aria-label', textoCargo); cargo.textContent = '';
-      var ini = performance.now(), dur = 1300;
-      (function descifrar(ahora) {
-        var f = Math.min((ahora - ini) / dur, 1), fijo = Math.floor(f * original.length), s = '';
-        for (var i = 0; i < original.length; i++)
-          s += (i < fijo || original[i] === ' ') ? original[i] : simb[(Math.random() * simb.length) | 0];
-        h1.textContent = s;
-        if (f < 1) requestAnimationFrame(descifrar); else escribir();
-      })(ini);
-      function escribir() {
-        cargo.classList.add('escribiendo'); var i = 0;
-        var id = setInterval(function () { cargo.textContent = textoCargo.slice(0, ++i); if (i >= textoCargo.length) clearInterval(id); }, 38);
-      }
+    /* 3) Terminal: se escriben los comandos y se muestran sus resultados */
+    var pasos = document.querySelectorAll('.terminal .paso'), btns = document.querySelector('.terminal .botones');
+    var dormir = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    function descifrar(el, ms) {
+      var original = el.textContent, simb = '01<>/{}#$%&', ini = performance.now();
+      return new Promise(function (fin) {
+        (function paso(t) {
+          var f = Math.min((t - ini) / ms, 1), fijo = Math.floor(f * original.length), s = '';
+          for (var i = 0; i < original.length; i++) s += (i < fijo || original[i] === ' ') ? original[i] : simb[(Math.random() * simb.length) | 0];
+          el.textContent = s; if (f < 1) requestAnimationFrame(paso); else fin();
+        })(ini);
+      });
     }
+    (async function () {
+      await dormir(400);
+      for (var k = 0; k < pasos.length; k++) {
+        var cmd = pasos[k].querySelector('.cmd'), sal = pasos[k].querySelector('.salida'), txt = cmd.textContent;
+        cmd.textContent = ''; cmd.classList.add('activo');
+        for (var i = 1; i <= txt.length; i++) { cmd.textContent = txt.slice(0, i); await dormir(32); }
+        cmd.classList.remove('activo'); await dormir(160);
+        sal.classList.add('on');
+        if (sal.tagName === 'H1') { sal.setAttribute('aria-label', sal.textContent); await descifrar(sal, 900); }
+        await dormir(280);
+      }
+      btns.classList.add('on');
+    })();
 
     /* 4) Aparición escalonada al hacer scroll */
     var cosas = document.querySelectorAll('section h2, .intro, .caja, .proyecto');
