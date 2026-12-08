@@ -16,7 +16,7 @@
 
 ---
 
-### ⚡ Sobre este repositorio
+### Sobre este repositorio
 
 Soy **Samuel Elias Garcia Cifuentes**, aprendiz en **Análisis y Desarrollo de Software** en el **SENA**. En este repositorio reúno mi portafolio web, mis proyectos prácticos, mi formación y mis medios de contacto directos.
 
@@ -24,7 +24,7 @@ Soy **Samuel Elias Garcia Cifuentes**, aprendiz en **Análisis y Desarrollo de S
 
 ---
 
-### 🛠️ Tecnologías que manejo
+### Tecnologías que manejo
 
 <p>
   <img src="https://img.shields.io/badge/HTML5-060d1c?style=for-the-badge&logo=html5&logoColor=60a5fa" alt="HTML5" />
@@ -37,7 +37,7 @@ Soy **Samuel Elias Garcia Cifuentes**, aprendiz en **Análisis y Desarrollo de S
 
 ---
 
-### 🚀 Mis proyectos
+### Mis proyectos
 
 | # | Proyecto | Repositorio | Demo en vivo |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Soy **Samuel Elias Garcia Cifuentes**, aprendiz en **Análisis y Desarrollo de S
 
 ---
 
-### 📂 Estructura del repositorio
+### Estructura del repositorio
 
 ```text
 portafolio/
